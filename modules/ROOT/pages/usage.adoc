@@ -1,6 +1,6 @@
 = Usage
 
-This guide follows the capture form and tree in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2]. Your instance may show additional options depending on its configuration and whether you are signed in. If selecting a hostname opens a tab beside the tree, follow xref:lookyloo-interface-preview.adoc#node-details[Inspect a node] for the redesigned view.
+Your instance may show additional options depending on its configuration and whether you are signed in.
 
 == Before You Begin
 
@@ -16,7 +16,7 @@ On the home page, paste a URL, choose a device and visibility, and select *Captu
 . Leave the other settings at their defaults for your first capture. Select *Start looking!* and wait for the capture tree to open.
 
 .Capture form with an example URL and Unlisted visibility selected
-image::capture-form-v1432.png[The What to capture and Privacy sections of the Lookyloo capture form]
+image::lookyloo-capture-form.png[The What to capture and Privacy sections of the Lookyloo capture form,link=self]
 
 [cols="1,3",options="header"]
 |===
@@ -44,10 +44,7 @@ Open *Advanced settings* to change how the browser loads the page. These are the
 
 ==== Force a new capture
 
-In v1.43.2, signed-in users can open *Advanced settings* > *Behaviour* and turn on *Force a new capture*. Use this when you need a fresh result and an identical capture was recently submitted.
-
-.The force-capture switch in the Behaviour section
-image::force-new-capture-v1432.png[Force a new capture enabled in the Lookyloo capture form]
+Signed-in users can open *Advanced settings* > *Behaviour* and turn on *Force a new capture* when they need a fresh result for a recently submitted capture.
 
 ==== Network and headers
 
@@ -82,18 +79,12 @@ The file can contain session credentials. Use an instance you control when captu
 == Investigate a capture
 
 . Start with the title, submitted URL, and redirect count in the capture bar. Select the thumbnail or choose *Capture* > *Page screenshot* to see what the browser rendered.
-. Follow the tree from its first hostname toward the rendered page. Select a hostname to inspect its requests and responses.
+. Follow the tree from its first hostname to the outlined final-page node. Select a hostname to open its details beside the tree.
+. In the side panel, open *URLs* and select a row to inspect its *Request* and *Response*. Use *Network* to compare request timings or *Resources* to examine response bodies and embedded files.
 . Open the *Legend & filter* panel and select a type such as *HTML* to highlight matching nodes. The rest of the tree stays visible for context.
 . Open *Analysis* > *Hostnames* or *URLs* for a complete list, or use *Download* > *HTTP archive (HAR)* to save the recorded requests and responses.
 
-See xref:lookyloo-interface.adoc#capture-exports[Export Capture Artifacts] for Markdown, rendered HTML, and timestamped downloads. See xref:lookyloo-interface.adoc[Lookyloo Interface] for the menus, zoom controls, and legend.
-
-=== Hostnode popup
-
-Select a hostname in the tree to open the investigation popup. For each URL in that node, the popup shows the request method, HTTP status, and response size. Expand *HTTP Headers* under *Request* or *Response* to see what the browser sent or received. When available, you can also download the rendered HTML or inspect embedded resources.
-
-.Request and response details for the example page
-image::hostname-requests-v1432.png[The hostname popup showing a GET request and a 200 response with expandable HTTP headers]
+See xref:lookyloo-interface.adoc#node-details[Inspect a Node] for the available tabs and controls, and xref:lookyloo-interface.adoc#capture-exports[Export Capture Artifacts] for Markdown, rendered HTML, and timestamped downloads.
 
 == Find Related Captures
 

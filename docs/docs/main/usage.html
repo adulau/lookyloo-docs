@@ -87,13 +87,7 @@
     <a class="nav-link" href="usage.html">Using Lookyloo</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
-    <button class="nav-item-toggle"></button>
     <a class="nav-link" href="lookyloo-interface.html">Lookyloo Interface</a>
-<ul class="nav-list">
-  <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="lookyloo-interface-preview.html">Capture interface preview</a>
-  </li>
-</ul>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="lookyloo-integration.html">Integration with 3rd party tools</a>
@@ -208,7 +202,7 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>This guide follows the capture form and tree in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a>. Your instance may show additional options depending on its configuration and whether you are signed in. If selecting a hostname opens a tab beside the tree, follow <a href="lookyloo-interface-preview.html#node-details" class="xref page">Inspect a node</a> for the redesigned view.</p>
+<p>Your instance may show additional options depending on its configuration and whether you are signed in.</p>
 </div>
 </div>
 </div>
@@ -244,7 +238,7 @@
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/capture-form-v1432.png" alt="The What to capture and Privacy sections of the Lookyloo capture form">
+<a class="image" href="_images/lookyloo-capture-form.png"><img src="_images/lookyloo-capture-form.png" alt="The What to capture and Privacy sections of the Lookyloo capture form"></a>
 </div>
 <div class="title">Figure 1. Capture form with an example URL and Unlisted visibility selected</div>
 </div>
@@ -291,13 +285,7 @@
 <div class="sect3">
 <h4 id="_force_a_new_capture"><a class="anchor" href="#_force_a_new_capture"></a>Force a new capture</h4>
 <div class="paragraph">
-<p>In v1.43.2, signed-in users can open <strong>Advanced settings</strong> &gt; <strong>Behaviour</strong> and turn on <strong>Force a new capture</strong>. Use this when you need a fresh result and an identical capture was recently submitted.</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="_images/force-new-capture-v1432.png" alt="Force a new capture enabled in the Lookyloo capture form">
-</div>
-<div class="title">Figure 2. The force-capture switch in the Behaviour section</div>
+<p>Signed-in users can open <strong>Advanced settings</strong> &gt; <strong>Behaviour</strong> and turn on <strong>Force a new capture</strong> when they need a fresh result for a recently submitted capture.</p>
 </div>
 </div>
 <div class="sect3">
@@ -387,7 +375,10 @@
 <p>Start with the title, submitted URL, and redirect count in the capture bar. Select the thumbnail or choose <strong>Capture</strong> &gt; <strong>Page screenshot</strong> to see what the browser rendered.</p>
 </li>
 <li>
-<p>Follow the tree from its first hostname toward the rendered page. Select a hostname to inspect its requests and responses.</p>
+<p>Follow the tree from its first hostname to the outlined final-page node. Select a hostname to open its details beside the tree.</p>
+</li>
+<li>
+<p>In the side panel, open <strong>URLs</strong> and select a row to inspect its <strong>Request</strong> and <strong>Response</strong>. Use <strong>Network</strong> to compare request timings or <strong>Resources</strong> to examine response bodies and embedded files.</p>
 </li>
 <li>
 <p>Open the <strong>Legend &amp; filter</strong> panel and select a type such as <strong>HTML</strong> to highlight matching nodes. The rest of the tree stays visible for context.</p>
@@ -398,19 +389,7 @@
 </ol>
 </div>
 <div class="paragraph">
-<p>See <a href="lookyloo-interface.html#capture-exports" class="xref page">Export Capture Artifacts</a> for Markdown, rendered HTML, and timestamped downloads. See <a href="lookyloo-interface.html" class="xref page">Lookyloo Interface</a> for the menus, zoom controls, and legend.</p>
-</div>
-<div class="sect2">
-<h3 id="_hostnode_popup"><a class="anchor" href="#_hostnode_popup"></a>Hostnode popup</h3>
-<div class="paragraph">
-<p>Select a hostname in the tree to open the investigation popup. For each URL in that node, the popup shows the request method, HTTP status, and response size. Expand <strong>HTTP Headers</strong> under <strong>Request</strong> or <strong>Response</strong> to see what the browser sent or received. When available, you can also download the rendered HTML or inspect embedded resources.</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="_images/hostname-requests-v1432.png" alt="The hostname popup showing a GET request and a 200 response with expandable HTTP headers">
-</div>
-<div class="title">Figure 3. Request and response details for the example page</div>
-</div>
+<p>See <a href="lookyloo-interface.html#node-details" class="xref page">Inspect a Node</a> for the available tabs and controls, and <a href="lookyloo-interface.html#capture-exports" class="xref page">Export Capture Artifacts</a> for Markdown, rendered HTML, and timestamped downloads.</p>
 </div>
 </div>
 </div>

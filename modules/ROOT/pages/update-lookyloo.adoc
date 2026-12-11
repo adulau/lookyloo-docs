@@ -5,7 +5,7 @@ Use these steps for a xref:install-lookyloo.adoc[Lookyloo installation from a Gi
 
 == Before updating
 
-* Review the link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[v1.43.2 release notes] for the capture tree redesign and security fix. See the xref:lookyloo-interface.adoc[interface guide] for the new toolbar and legend.
+* Review the link:https://github.com/Lookyloo/lookyloo/releases[release notes] for changes between your current and target versions. See the xref:lookyloo-interface.adoc[interface guide] for the capture toolbar, legend, and node details.
 * Check the xref:install-lookyloo.adoc[installation requirements]. Lookyloo v1.43.2 requires Python 3.11 or later (below 3.16) and Valkey 8 or later.
 * Back up your instance configuration and capture data before upgrading.
 
@@ -20,7 +20,7 @@ poetry run update
 
 The updater prompts before making changes. It pulls the checkout's configured upstream branch, installs the locked Python dependencies and Playwright browsers, validates and refreshes the configuration, downloads web assets, and restarts Lookyloo. If the pull changes the updater itself, it stops and asks you to run the command again.
 
-After the restart, open the web interface, check the version in the footer, and xref:usage.adoc[submit a test capture]. Confirm that the tree and its *Legend & filter* panel load.
+After the restart, open the web interface, check the version in the footer, and xref:usage.adoc[submit a test capture]. Confirm that the tree and its *Legend & filter* panel load, then select a hostname to open its details.
 
 == Update Poetry
 
