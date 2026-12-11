@@ -1,6 +1,6 @@
 = Usage
 
-This guide follows the capture form and tree in link:https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2[Lookyloo v1.43.2]. Your instance may show additional options depending on its configuration and whether you are signed in.
+Your instance may show additional options depending on its configuration and whether you are signed in.
 
 == Before You Begin
 
@@ -8,13 +8,15 @@ Try a harmless public page such as `https://example.com/` on the link:https://lo
 
 == Start a New Capture
 
+On the home page, paste a URL, choose a device and visibility, and select *Capture*. For multiple URLs, documents, or advanced settings, use the full form.
+
 . Select *New capture* in the site header.
 . In *What to capture*, enter the full URL on the *URL(s)* tab. Turn on *Multiple captures* to enter one URL per line. To open a local file in the capture browser, use *Web enabled document* and upload a browser-readable file such as an HTML document.
 . Open *Privacy* and choose who can find or open the capture. The default is set by the instance.
 . Leave the other settings at their defaults for your first capture. Select *Start looking!* and wait for the capture tree to open.
 
 .Capture form with an example URL and Unlisted visibility selected
-image::capture-form-v1432.png[The What to capture and Privacy sections of the Lookyloo capture form]
+image::lookyloo-capture-form.png[The What to capture and Privacy sections of the Lookyloo capture form,link=self]
 
 [cols="1,3",options="header"]
 |===
@@ -42,10 +44,7 @@ Open *Advanced settings* to change how the browser loads the page. These are the
 
 ==== Force a new capture
 
-In v1.43.2, signed-in users can open *Advanced settings* > *Behaviour* and turn on *Force a new capture*. Use this when you need a fresh result and an identical capture was recently submitted.
-
-.The force-capture switch in the Behaviour section
-image::force-new-capture-v1432.png[Force a new capture enabled in the Lookyloo capture form]
+Signed-in users can open *Advanced settings* > *Behaviour* and turn on *Force a new capture* when they need a fresh result for a recently submitted capture.
 
 ==== Network and headers
 
@@ -59,18 +58,40 @@ image::force-new-capture-v1432.png[Force a new capture enabled in the Lookyloo c
 
 Use *Advanced settings* > *Session & scripts* to upload a cookie file from a supported export. See xref:capture-cookies.adoc[Capture with pre-defined cookies] for the file options.
 
+[#reuse-storage-state]
+==== Reuse browser storage
+
+. In the source capture, open *Capture* > *Storage state* and select the download icon to save the JSON file.
+. In the new capture form, open *Advanced settings* > *Session & scripts* and upload the JSON file under *Storage state*.
+
+The file can contain session credentials. Use an instance you control when capturing with authenticated browser state.
+
+[#import-capture]
+== Import an Existing Capture
+
+. In the site header, open the dropdown beside *New capture* and choose *Submit an existing capture*.
+. Choose one source.
+  * For a Lookyloo ZIP, upload the file from *Download* > *Full capture (zip)* under *Import full capture*.
+  * For a capture on another instance, fill in *Domain* and *Capture UUID* under *Pull Capture*. The destination instance must be able to reach the source and retrieve the capture. It can restrict which source hosts are allowed.
+  * For a HAR from a browser or another tool, use *HTTP Archive (HAR) file*. This import is experimental. You can also supply the final *Landing page* URL, a *Screenshot file*, and a *Rendered HTML file*.
+. Review *Display results on public page* before selecting *Render capture!*. Clear it to keep the import off the public index. A Lookyloo ZIP can also carry its original visibility restrictions.
+
 == Investigate a capture
 
 . Start with the title, submitted URL, and redirect count in the capture bar. Select the thumbnail or choose *Capture* > *Page screenshot* to see what the browser rendered.
-. Follow the tree from its first hostname toward the rendered page. Select a hostname to inspect its requests and responses.
+. Follow the tree from its first hostname to the outlined final-page node. Select a hostname to open its details beside the tree.
+. In the side panel, open *URLs* and select a row to inspect its *Request* and *Response*. Use *Network* to compare request timings or *Resources* to examine response bodies and embedded files.
 . Open the *Legend & filter* panel and select a type such as *HTML* to highlight matching nodes. The rest of the tree stays visible for context.
 . Open *Analysis* > *Hostnames* or *URLs* for a complete list, or use *Download* > *HTTP archive (HAR)* to save the recorded requests and responses.
 
-See xref:lookyloo-interface.adoc[Lookyloo Interface] for the updated menus, zoom controls, and legend.
+See xref:lookyloo-interface.adoc#node-details[Inspect a Node] for the available tabs and controls, and xref:lookyloo-interface.adoc#capture-exports[Export Capture Artifacts] for Markdown, rendered HTML, and timestamped downloads.
 
-=== Hostnode popup
+== Find Related Captures
 
-Select a hostname in the tree to open the investigation popup. For each URL in that node, the popup shows the request method, HTTP status, and response size. Expand *HTTP Headers* under *Request* or *Response* to see what the browser sent or received. When available, you can also download the rendered HTML or inspect embedded resources.
+Open *Search* in the site header and fill in one field. The other fields become available again when you clear it. *URL part* accepts a full URL, hostname, domain, public suffix, or top-level domain. You can also search by IP address, cookie name, resource SHA-512 hash, or favicon SHA-512 hash. If you have the favicon file, upload it in the *Favicon* field and Lookyloo computes the hash. Select *Search* to see where the value was observed in indexed captures.
 
-.Request and response details for the example page
-image::hostname-requests-v1432.png[The hostname popup showing a GET request and a 200 response with expandable HTTP headers]
+From a capture tree, open *Analysis* > *Favicons*, *(Fuzzy) hashes types*, or *Other identifiers* and select a value to find other indexed captures where it appeared.
+
+== Built-in Tutorial
+
+Open the graduation-cap *Tutorial* menu in the site header. Choose *Start the tour of this page* on a supported page or *Full tour of Lookyloo* to continue through the available pages.

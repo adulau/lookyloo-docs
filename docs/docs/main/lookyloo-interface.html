@@ -201,40 +201,174 @@
 <article class="doc">
 <h1 class="page">Lookyloo Interface</h1>
 <div class="sect1">
-<h2 id="_capture_visualization"><a class="anchor" href="#_capture_visualization"></a>Capture Visualization</h2>
+<h2 id="main-navigation"><a class="anchor" href="#main-navigation"></a>Main Navigation</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The capture page in <a href="https://github.com/Lookyloo/lookyloo/releases/tag/v1.43.2">Lookyloo v1.43.2</a> has a capture bar across the top and a hostname tree below it. The bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the thumbnail to open the page screenshot. Use the fold button to leave more room for the tree.</p>
+<p>Select the Lookyloo logo to return home. The home page has a quick capture form with device and visibility choices. Use <strong>New capture</strong> or <strong>All capture options</strong> for the full form. The arrow beside <strong>New capture</strong> opens a menu with <strong>Capture a URL or a document</strong> and <strong>Submit an existing capture</strong>.</p>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/capture-tree-v1432.png" alt="Lookyloo capture tree with Capture Analysis Actions and Download menus across the top">
+<a class="image" href="_images/lookyloo-navigation.png"><img src="_images/lookyloo-navigation.png" alt="Lookyloo header with Recent captures Search Categories and Help and the New capture menu above the quick capture form"></a>
 </div>
-<div class="title">Figure 1. The redesigned capture page with the capture bar, hostname tree, and zoom controls</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_tree_of_domains"><a class="anchor" href="#_tree_of_domains"></a>Tree of Domains</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>A node groups URLs by hostname. Follow the branches to see which hosts the browser reached and which supplied resources such as stylesheets or images. Click a hostname to open its request details. The panel lists the URLs and HTTP status codes and lets you inspect individual requests and their resources.</p>
+<div class="title">Figure 1. The home page with the New capture menu open</div>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Drag the tree to move around it.</p>
+<p><strong>Recent captures</strong> opens the full list. Select a row to open its capture tree.</p>
 </li>
 <li>
-<p>Use <strong>−</strong> and <strong>+</strong> or <strong>Ctrl</strong> plus the mouse wheel to zoom from 25% to 200%. Click the displayed percentage to reset to 100%.</p>
+<p><strong>Search</strong> finds indexed captures by a value such as a URL, IP address, or resource hash. <strong>Categories</strong> groups captures by tag.</p>
 </li>
 <li>
-<p>Use <strong>Center</strong> to return to the node for the rendered page. If that node is unavailable, Lookyloo centers the first node.</p>
+<p><strong>Help</strong> links to the user documentation, API documentation, changelog, and project page.</p>
 </li>
 <li>
-<p>Use <strong>Background</strong> to switch between columns, dots, and a plain background.</p>
+<p>The graduation-cap <strong>Tutorial</strong> button opens the tour of the current page or the full site tour. The theme button offers <strong>Light</strong>, <strong>Dark</strong>, and <strong>Auto</strong>.</p>
 </li>
 </ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_capture_visualization"><a class="anchor" href="#_capture_visualization"></a>Capture Visualization</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The capture page keeps the main navigation above a capture bar and a hostname tree. The capture bar shows the page title, submitted URL, capture time, redirect count, and visibility. Select the fold button to leave more room for the tree.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="_images/lookyloo-capture-tree.png"><img src="_images/lookyloo-capture-tree.png" alt="The capture toolbar above a branching hostname tree with zoom controls and the Legend and filter panel"></a>
+</div>
+<div class="title">Figure 2. The capture tree with a redirect, the final page, and resource hosts</div>
+</div>
+<div class="sect2">
+<h3 id="_tree_of_domains"><a class="anchor" href="#_tree_of_domains"></a>Tree of Domains</h3>
+<div class="paragraph">
+<p>The capture tree is a graph of the hostnames contacted by the browser. Start with the first card on the left and follow the branches through redirects and resource requests. Each card shows a hostname, the number of URLs grouped in that node, and icons for the kinds of traffic it contains. The same hostname can appear in more than one node. The final-page node has an outline and a screenshot thumbnail.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Drag the tree to pan. Use <strong>−</strong> and <strong>+</strong> or <strong>Ctrl</strong> plus the mouse wheel to zoom from 25% to 200%. Select the percentage to reset to 100%.</p>
+</li>
+<li>
+<p>Use <strong>Center</strong> to bring the final-page node into view. If it is unavailable or folded away, <strong>Center</strong> goes to the first node.</p>
+</li>
+<li>
+<p>Use <strong>Background</strong> to switch between columns, dots, and a plain background. Each column represents one level of the tree. Select a node&#8217;s minus or plus button to fold or expand its branch.</p>
+</li>
+<li>
+<p>Select either screenshot thumbnail to open <strong>Page screenshot</strong>. Use the blur slider to adjust visibility, <strong>Spotlight</strong> to reveal a small area under the pointer, or <strong>Unblur</strong> to reveal the whole image. The initial blur depends on the instance configuration.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_legend"><a class="anchor" href="#_legend"></a>Legend</h3>
+<div class="paragraph">
+<p>Open <strong>Legend &amp; filter</strong> at the bottom right. Each count shows how many nodes have the icon. Select <strong>JavaScript</strong>, <strong>Image</strong>, or another entry to highlight matching nodes and dim the others. If you select several entries, a node is highlighted when it matches any selected entry. Select <strong>Clear the filter</strong> to restore the full view.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="capture-side-panel"><a class="anchor" href="#capture-side-panel"></a>Work With the Side Panel</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Select a hostname in the tree or open an item such as <strong>Analysis</strong> &gt; <strong>Hostnames</strong>. Lookyloo opens the details in a tab beside the tree. Selecting a node also highlights its card in the tree.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Drag the left edge of the panel to resize it. You can also focus the resize handle and press the left or right arrow key.</p>
+</li>
+<li>
+<p>Select a tab to switch to it. Drag tabs to reorder them and use the tab&#8217;s × to close it. The × at the far right closes the whole panel.</p>
+</li>
+<li>
+<p>Use the panel&#8217;s back and forward arrows to revisit items opened within the current tab. The open-in-new-window icon detaches the current tab. Detached panels with a <strong>Back to the panel</strong> button can return to the capture page.</p>
+</li>
+<li>
+<p>Reloading the capture restores the open tabs and their order. A shared capture link can also restore them for a recipient who has access to the capture.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="node-details"><a class="anchor" href="#node-details"></a>Inspect a Node</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Select the hostname card you want to examine. Use <strong>Locate in tree</strong> to find that card again or <strong>View all captures</strong> to find other indexed captures of the hostname.</p>
+</li>
+<li>
+<p>In <strong>URLs</strong>, expand a row by selecting its method, status, and path. If the node contains several URLs, filter the list by path, method, status, or content type.</p>
+</li>
+<li>
+<p>Use <strong>Request</strong> for the connection details, URL, headers, and any posted data or sent cookies. Expand <strong>URL as a tree</strong> to inspect the URL components and decoded query parameters.</p>
+</li>
+<li>
+<p>Use <strong>Response</strong> for the status, headers, received cookies, and any redirect, rendered HTML, downloaded file, or response body. Select <strong>Show the body</strong> when a preview is available or <strong>Download</strong> to save the body. A <strong>WebSocket</strong> tab lists messages when they were recorded.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="_images/lookyloo-node-details.png"><img src="_images/lookyloo-node-details.png" alt="The www.example.org node outlined in the tree beside its expanded GET request and node tabs"></a>
+</div>
+<div class="title">Figure 3. A selected hostname in the tree and its request details in the side panel</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="_images/lookyloo-url-response.png"><img src="_images/lookyloo-url-response.png" alt="A URL card with its Response tab active and the status headers and body controls visible"></a>
+</div>
+<div class="title">Figure 4. The response for the selected URL</div>
+</div>
+<div class="paragraph">
+<p>Use <strong>Open in a page</strong> or <strong>Open in a window</strong> to view just that URL&#8217;s details. If an older capture asks you to rebuild it to show the exchange, an administrator can use <strong>Admin</strong> &gt; <strong>Rebuild capture</strong>.</p>
+</div>
+<div class="paragraph">
+<p>The other tabs appear when their data is available.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Tab</th>
+<th class="tableblock halign-left valign-top">What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Resources</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response bodies and embedded resources, including their types, sizes, and hashes. Select an image preview to reveal it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cookies</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cookies sent or received by this node. When another node appears for the same hostname, use the navigation controls in the cookie table to inspect it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A waterfall of the node&#8217;s requests and their timings.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IP addresses recorded in the capture or found in DNS answers. The instance can also offer Whois, BGP Ranking, or geolocation lookups.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DNS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The CNAME chain, DNS answers, and passive DNS history where available. Select <strong>Load more</strong> to retrieve another page of live passive DNS results when the service offers one.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Select text in a panel and right-click to use <strong>Search on Lookyloo…</strong> or decode Base64, URL encoding, or hexadecimal. Search suggests categories based on the selection. Where the source viewer offers <strong>Format</strong>, use it to inspect structured JSON, HTML, CSS, or JavaScript.</p>
 </div>
 </div>
 </div>
@@ -255,42 +389,88 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Capture</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Review capture settings, statistics, the page screenshot, and available browser artifacts such as console messages.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open <strong>Details &amp; statistics</strong> for the capture settings and counts. View the page screenshot, <a href="#browser-artifacts">browser artifacts</a>, or a <strong>MISP export</strong> in JSON.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Analysis</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Browse resources, IP addresses, hostnames, and URLs in the capture. Configured integrations can also provide reports and historical lookups.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Browse resources, IP addresses, hostnames, URLs, favicons, and other values in the capture. Use <strong>View all captures</strong> or <strong>Other captures</strong> to find the same value in other indexed captures. Configured integrations supply third-party reports, MISP matches, Hashlookup hits, and historical lookups.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Actions</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Reopen the capture form with the previous settings using <strong>Re-capture</strong>, start from a link on the rendered page with <strong>Subsequent captures</strong>, or open <strong>Visibility and sharing</strong> when available.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open the capture form with the previous settings using <strong>Re-capture</strong>, or start from a link on the rendered page with <strong>Subsequent captures</strong>. The menu includes visibility and sharing, plus configured features such as monitoring, categories, or MISP submission. Category tags in the capture bar link to other captures with that tag. Signed-in users can see capture visibility in the capture list.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Download</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Save the screenshot, HTTP archive (HAR), or full capture ZIP.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Save the screenshot, HTTP archive (HAR), or full capture ZIP. Open <strong>Forensic acquisition</strong> for <a href="#capture-exports">Markdown and other exports</a>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Admin</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Manage the capture, for example by rebuilding its tree or removing the capture. This menu appears when signed in.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rebuild the capture tree, push the capture to another Lookyloo instance, or remove it. This menu appears when signed in. If the instance has an Ollama server and model configured, <strong>Ollama report</strong> sends the redirect chain and available page Markdown and screenshot to that server for an automated report.</p></td>
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p><strong>Report suspicious capture</strong> appears in the capture bar if the administrator enabled email reporting. The form can require a reply address.</p>
+</div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_legend"><a class="anchor" href="#_legend"></a>Legend</h2>
+<h2 id="capture-exports"><a class="anchor" href="#capture-exports"></a>Export Capture Artifacts</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Open <strong>Legend &amp; filter</strong> at the bottom right. Each count shows how many nodes have the icon. Select an entry to highlight those nodes and dim the others. If you select several entries, a node is highlighted when it matches any selected entry. Select <strong>Clear the filter</strong> to restore the full view.</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="_images/capture-legend-v1432.png" alt="Lookyloo legend with a resource filter selected and a count of matching nodes">
-</div>
-<div class="title">Figure 2. The legend highlights nodes that match the selected resource type</div>
+<p>To save the rendered page as Markdown, open <strong>Download</strong> &gt; <strong>Forensic acquisition</strong>. Under <strong>Other exports</strong>, select <strong>Download</strong> next to <strong>Rendered page, as Markdown</strong>. Lookyloo converts the saved HTML to <code>&lt;capture-uuid&gt;_page.md</code> when it can produce a non-empty result. To save the original rendered HTML, use the <strong>Rendered HTML page</strong> entry in <strong>Forensic acquisition</strong> or the download control in the final URL’s <strong>Response</strong> tab.</p>
 </div>
 <div class="paragraph">
-<p>For a quick walkthrough from URL submission to inspecting the result, see <a href="usage.html" class="xref page">Usage</a>.</p>
+<p>Use <strong>Tree as a PNG image</strong> to save the hostname graph. The panel also offers the cookie jar, resource hashes, redirect list, and a MISP event in JSON. Use <strong>Download</strong> &gt; <strong>Screenshot</strong> for the image of the rendered page. To move the capture to another instance, use <strong>Download</strong> &gt; <strong>Full capture (zip)</strong> and follow <a href="usage.html#import-capture" class="xref page">Import an Existing Capture</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_trusted_timestamps"><a class="anchor" href="#_trusted_timestamps"></a>Trusted Timestamps</h3>
+<div class="paragraph">
+<p>When your capture engine supports RFC 3161 trusted timestamps, enable <strong>Request trusted timestamps</strong> under <strong>Advanced settings</strong> &gt; <strong>Behaviour</strong> before you submit the capture. An instance that always requests timestamps hides this switch.</p>
+</div>
+<div class="paragraph">
+<p>In <strong>Download</strong> &gt; <strong>Forensic acquisition</strong>, look for the timestamp and validation status next to each artifact. Use the download control for the timestamp to save the <code>.tsr</code> response. When available, <strong>All, with the timestamps</strong> bundles the timestamped artifacts, their responses, and the certificates used for validation. The panel also shows how to verify an artifact with OpenSSL. The Markdown conversion is a derived export and has no timestamp entry.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="browser-artifacts"><a class="anchor" href="#browser-artifacts"></a>Inspect Browser Artifacts</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Capture</strong> &gt; <strong>Storage state</strong> shows the cookies and WebAuthn credentials saved at the end of the capture. In its <strong>Storage</strong> tab, select an origin to see its local storage, IndexedDB, or OPFS data. Select the download icon to save the full storage state as JSON. You can <a href="usage.html#reuse-storage-state" class="xref page">load it into a new capture</a>.</p>
+</li>
+<li>
+<p><strong>Capture</strong> &gt; <strong>Console messages</strong> shows browser console output recorded during the capture.</p>
+</li>
+<li>
+<p><strong>Capture</strong> &gt; <strong>Downloads</strong> lists files the browser downloaded. <strong>Capture</strong> &gt; <strong>Video</strong> lets you play or save a recording. These options appear when the capture contains the corresponding artifacts. Signed-in users can request a recording under <strong>Advanced settings</strong> &gt; <strong>Behaviour</strong> &gt; <strong>Record a video of the capture</strong> when submitting a new capture.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_share_a_private_capture_link"><a class="anchor" href="#_share_a_private_capture_link"></a>Share a Private Capture Link</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Select the visibility badge in the capture bar or open <strong>Actions</strong> &gt; <strong>Visibility and sharing</strong>. To issue a new link for a private capture, keep the private option selected, set the seed expiration, and select <strong>Change</strong>. Share the resulting capture URL, including its seed. Earlier links can still work until their own seeds expire. Only administrators can change a capture to a less restrictive visibility level.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_monitor_changes_to_a_page"><a class="anchor" href="#_monitor_changes_to_a_page"></a>Monitor Changes to a Page</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If the instance is connected to Lookyloo Monitoring, open <strong>Actions</strong> &gt; <strong>Monitor capture</strong> on an existing public or unlisted capture. Choose an hourly or daily frequency, confirm the request, and select <strong>Send to monitoring</strong>. Lookyloo needs the original capture settings to repeat the capture. After you submit it, use <strong>Actions</strong> &gt; <strong>Show monitoring</strong> to open the monitoring page and view changes once another capture has run.</p>
+</div>
+<div class="paragraph">
+<p>For instance-wide activity, signed-in users can open their account menu and choose <strong>Monitoring (ongoing captures)</strong> to see the capture queue and service status.</p>
+</div>
+<div class="paragraph">
+<p>For a walkthrough from URL submission to inspection, see <a href="usage.html" class="xref page">Usage</a>. On the capture page, select <strong>Tutorial</strong> &gt; <strong>Start the tour of this page</strong> to walk through the tree and the final-page node.</p>
 </div>
 </div>
 </div>
